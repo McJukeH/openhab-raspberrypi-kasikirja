@@ -1,0 +1,49 @@
+# Käyttöjärjestelmän tiedostot
+.DS_Store
+Thumbs.db
+*~
+
+# Tekstieditorit ja IDE:t
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Väliaikaiset tiedostot
+tmp/
+temp/
+*.tmp
+*.bak
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Rakennetut julkaisut
+build/
+dist/
+_site/
+releases/*.pdf
+releases/*.epub
+releases/*.html
+
+# Salaisuudet ja paikalliset asetukset
+.env
+.env.*
+secrets/
+*.secret
+*.password
+*.key
+*.pem
+
+# openHABin mahdolliset paikalliset varmuuskopiot
+*.zip
+*.tar
+*.tar.gz
+
+# ESP32:n käännöstiedostot
+examples/esp32/**/build/
+examples/esp32/**/.pio/
