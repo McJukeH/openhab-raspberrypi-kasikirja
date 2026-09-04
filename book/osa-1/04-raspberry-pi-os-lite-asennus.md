@@ -166,6 +166,23 @@ Kun Raspberry Pi on käynnistynyt, se on valmis vastaanottamaan SSH-yhteyden.
 
 ---
 
+Jollei raspberry käynnisty, tarvitset konsolin raspberryyn, eli näytön, näppäimistön ja hiiren, aseta sen avulla tarvittavat locale ja muut 
+asetukset ja asennat ssh ja lopuksi enabloi ssh
+
+SSH antaa "Connection refused"
+
+Mahdolliset syyt:
+
+SSH-palvelu ei ole käynnissä.
+Locale ja näppäimistöasetukset ovat tekemättä ensimmäisen käynnistyksen jälkeen.
+Tarkista palvelun tila:
+sudo systemctl status ssh
+
+Käynnistä tarvittaessa:
+
+sudo systemctl enable ssh
+sudo systemctl start ssh 
+
 # 4.7 Miten löydän Raspberry Pi:n?
 
 Helpoin tapa on kirjautua palvelimeen sen nimellä.
@@ -185,6 +202,16 @@ Kiinteän IP-osoitteen määritämme seuraavassa luvussa.
 # 4.8 Mitä seuraavaksi?
 
 Tässä vaiheessa Raspberry Pi:ssä on puhdas Raspberry Pi OS Lite -käyttöjärjestelmä.
+
+Java 21:n asentaminen
+sudo apt update
+sudo apt install openjdk-21-jdk -y
+Tarkista asennus
+java -version
+
+Odotettu tulos:
+
+openjdk version "21..."
 
 Emme ole vielä asentaneet:
 

@@ -1,0 +1,61 @@
+Vaihe 1 – Varmista, että Raspberry vastaa verkossa
+
+Linux Mintissä:
+
+ping 192.168.32.191
+
+Saatko vastauksia tyyliin:
+
+64 bytes from 192.168.32.191 ...
+
+Jos kyllä, verkkoyhteys toimii.
+
+Vaihe 2 – Tarkista, onko SSH-portti auki
+
+Linux Mintissä:
+
+nc -zv 192.168.32.191 22
+
+tai jos nc ei ole asennettu:
+
+telnet 192.168.32.191 22
+
+Kerro tarkka tulos.
+
+Vaihe 3 – Tarvitsen yhden tiedon
+
+Onko Raspberry Pi:ssä tällä hetkellä näyttö ja näppäimistö kiinni?
+
+Jos on, pääsemme ratkaisemaan tämän kahdessa minuutissa.
+
+Kirjaudu Raspberryyn paikallisesti ja suorita:
+
+sudo systemctl status ssh
+
+ja
+
+sudo systemctl status sshd
+
+sekä
+
+sudo ss -tlnp | grep :22
+
+Lähetä tulokset sellaisinaan.
+
+Minulla on yksi epäilys
+
+Koska tämä on Raspberry Pi OS Bookworm 64-bit, haluan varmistaa yhden asian.
+
+Voisitko kertoa:
+
+Onko kyseessä Raspberry Pi OS Lite (64-bit)?
+Vai Raspberry Pi OS (64-bit) työpöydällä?
+Tämä on erittäin arvokas havainto kirjaa varten
+
+Jos SSH on valittu Imagerissa mutta yhteys silti päätyy Connection refused -virheeseen, meidän pitää selvittää syy ennen kuin kirjoitamme kirjan. Juuri tällaiset kohdat tekevät käytännössä testatusta oppaasta paljon luotettavamman.
+
+Lähdetään ratkaisemaan tämä huolellisesti. Ensimmäiseksi haluaisin nähdä:
+
+ping-tuloksen
+nc -zv 192.168.32.191 22 -tuloksen
+Onko Raspberryssä näyttö ja näppäimistö käytettävissä?
